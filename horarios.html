@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RutaBus - Horarios</title>
+  <style>
+    body{font-family:Arial;margin:0;background:#f4f6f9}
+    nav{background:#1d3349;padding:12px 24px;display:flex;justify-content:space-between}
+    nav a{color:#fff;margin-left:16px;text-decoration:none}
+    nav b{color:#fff}
+    main{padding:24px}
+    select,button{padding:8px;margin:8px 0}
+    button{background:#f58220;color:#fff;border:none;cursor:pointer}
+    #resultado{background:#fff;padding:12px;border-left:4px solid #f58220}
+    footer{background:#1d3349;color:#fff;text-align:center;padding:10px}
+  </style>
+</head>
+<body>
+  <nav>
+    <b>RutaBus</b>
+    <div>
+      <a href="index.html">Rutas</a>
+      <a href="horarios.html">Horarios</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </nav>
+  <main>
+    <h1>Consulta tu horario</h1>
+    <p>Elige la ruta que necesitas.</p>
+    <label>Ruta</label><br>
+    <select id="ruta">
+      <option value="1">Ruta 1 – Campus a Centro</option>
+      <option value="2">Ruta 2 – Campus a Terminal</option>
+    </select><br>
+    <button onclick="ver()">Ver horario</button>
+    <p id="resultado">Elige una ruta y presiona el botón.</p>
+    <script>
+      function ver() {
+        var rutas = {
+          1: "Ruta 1 · Campus – Centro. Sale a las 06:30 y llega a las 07:15.",
+          2: "Ruta 2 · Campus – Terminal. Sale a las 07:00 y llega a las 07:50."
+        };
+        var r = document.getElementById("ruta").value;
+        document.getElementById("resultado").textContent = rutas[r];
+      }
+    </script>
+  </main>
+  <footer>RutaBus · Prototipo del taller de Control de versiones</footer>
+</body>
+</html>
